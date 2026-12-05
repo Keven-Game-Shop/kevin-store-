@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10051b">
+<title>KEVIN GAME STORE - Free Fire</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+:root{--bg:#0b0612;--panel:#1c0d2b;--purple:#a000ff;--gold:#ffd21c;--muted:#c5b3d5;--border:#7410a9}
+*{box-sizing:border-box}
+body{
+margin:0;background:var(--bg);color:#fff;
+font-family:'Cairo',sans-serif;
+background-image: url('koko.jpg');
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+background-attachment: fixed;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.container{width:min(1100px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:#0c0615ed;border-bottom:1px solid #64208b;backdrop-filter:blur(12px)}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nav div{display:flex;gap:12px}
+.logo{font-size:19px;font-weight:900;color:var(--gold)}
+.logo span{display:block;color:white;font-size:15px}
+.contact{border:2px solid var(--gold);padding:8px 17px;border-radius:30px;color:var(--gold);font-weight:900}
+.hero{position:relative;overflow:hidden;margin:18px auto 20px;padding:36px 30px;min-height:330px;border:1px solid #a12aff;border-radius:20px;background:radial-gradient(ellipse at 75% 50%,#8d20ff99,transparent 43%),radial-gradient(ellipse at 5% 90%,#ffb00055,transparent 28%),linear-gradient(110deg,#18072c,#3d0870 52%,#11051e)}
+.hero:after{content:"🥷";position:absolute;left:5%;bottom:-25px;font-size:clamp(110px,22vw,220px);opacity:.75;filter:drop-shadow(0 0 20px #c000ff)}
+.hero-content{position:relative;z-index:2;width:65%}
+.game-logo{font-size:clamp(30px,5vw,54px);font-weight:900;font-style:italic;text-shadow:0 0 20px #fff8}
+.game-logo span{color:var(--gold)}
+.hero h1{font-size:clamp(25px,4vw,40px);line-height:1.4;margin:5px 0}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#eee;line-height:1.9}
+.mainbtn{display:inline-block;margin-top:10px;padding:12px 24px;border:2px solid var(--gold);border-radius:14px;background:linear-gradient(100deg,#b000ff,#6500b9);color:var(--gold);font-weight:900}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 30px}
+.benefit{display:flex;align-items:center;justify-content:center;gap:12px;min-height:78px;border:1px solid var(--purple);border-radius:14px;background:linear-gradient(120deg,#210d35,#11091b)}
+.benefit b{display:block;color:var(--gold)}
+.benefit small{color:#eee;font-size:11px}
+.icon{font-size:29px}
+
+.app-download{margin:30px auto 40px;padding:30px 20px;border:1px solid var(--purple);border-radius:20px;background:linear-gradient(150deg,#27103e,#12091c)}
+.app-content{display:flex;align-items:center;gap:40px;flex-wrap:wrap;justify-content:center}
+.app-text{flex:1;min-width:300px}
+.app-text h2{font-size:26px;margin:0 0 10px;color:var(--gold)}
+.app-text p{margin:0 0 20px;color:#eee}
+.app-buttons{display:flex;gap:15px;flex-wrap:wrap}
+.app-btn{display:inline-block;padding:12px 24px;border-radius:30px;border:2px solid var(--gold);color:var(--gold);font-weight:900;text-decoration:none}
+.app-image{flex:1;min-width:200px;display:flex;justify-content:center;align-items:center}
+.app-image img{max-width:180px;height:auto;border-radius:15px;border:2px solid var(--purple)}
+.heading{text-align:center;margin:28px 0 15px}
+.heading h2{margin:0;font-size:26px}
+.heading h2 span{color:var(--gold)}
+.heading p{margin:5px;color:var(--muted);font-size:13px}
+.type-tabs,.category-tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px 0}
+.type-btn,.cat-btn{padding:11px 18px;border-radius:12px;border:1px solid var(--purple);background:#170b22;color:white;font-weight:900}
+.type-btn{min-width:180px;font-size:16px}
+.type-btn.active,.cat-btn.active{background:linear-gradient(100deg,#a000ff,#6400b9);box-shadow:0 0 15px #a000ff55}
+.type-btn.account.active{border-color:var(--gold)}
+.packages{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0 25px}
+.pack{position:relative;text-align:center;padding:15px 10px;border:1px solid var(--purple);border-radius:16px;background:linear-gradient(150deg,#27103e,#12091c);transition:.2s}
+.pack:hover{transform:translateY(-3px);box-shadow:0 0 18px #a000ff66}
+.pack.selected{border:2px solid var(--gold);box-shadow:0 0 18px #ffcb2866}
+.pack .gem{font-size:43px}
+.pack h3{font-size:16px;margin:3px}
+.pack .price{color:var(--gold);font-size:21px;font-weight:900;margin:7px}
+.pack button{width:100%;padding:10px;border:0;border-radius:10px;color:white;font-weight:900;background:linear-gradient(100deg,#ae00ff,#6800c3)}
+.pack .popular{position:absolute;top:-12px;right:9px;background:var(--gold);color:#271300;padding:3px 9px;border-radius:20px;font-size:10px;font-weight:900}
+.pack.unavailable{opacity:.5;filter:grayscale(1)}
+.pack.unavailable button{background:#51475a;cursor:not-allowed}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.step{text-align:center;border:1px solid #63218a;border-radius:12px;background:#160b22;padding:12px 5px}
+.step b{color:var(--gold)}
+.step small{display:block;color:#ddd;font-size:11px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:20px 0}
+
+/* Modal Styles */
+.modal{display:none;position:fixed;z-index:1000;left:0;top:0;width:100%;height:100%;background-color:rgba(0,0,0,0.7)}
+.modal-content{background-color:#1c0d2b;margin:5% auto;padding:25px;border-radius:20px;border:1px solid var(--purple);width:90%;max-width:600px;position:relative}
+.close{color:#aaa;float:right;font-size:28px;font-weight:bold;cursor:pointer}
+.close:hover{color:var(--gold)}
+.download-options{display:flex;gap:15px;flex-wrap:wrap;justify-content:center;margin:20px 0}
+.download-btn{display:inline-block;padding:12px 24px;border-radius:12px;border:1px solid var(--purple);background:#170b22;color:white;font-weight:900}
+.download-note{margin:15px 0;text-align:center;color:#c5b3d5}
+.download-form{display:flex;flex-direction:column;gap:15px;margin-top:20px}
+.download-form input{padding:12px;border-radius:8px;border:1px solid var(--purple);background:#170b22;color:#fff;font-family:'Cairo',sans-serif}
+.download-submit{display:inline-block;padding:12px 24px;border-radius:12px;border:2px solid var(--gold);background:linear-gradient(100deg,#a000ff,#6400b9);color:var(--gold);font-weight:900}
+.instructions{margin-top:20px}
+.instructions h3{color:var(--gold);margin:15px 0 5px}
+.instructions ol{padding-right:20px;color:#eee}
+.box{background:linear-gradient(145deg,#200d32,#11091b);border:1px solid var(--purple);border-radius:17px;padding:20px;box-shadow:0 5px 20px #0007}
+.box h2{color:var(--gold);font-size:20px;margin:0 0 15px}
+.field{margin:12px 0}
+.field label{display:block;font-size:13px;font-weight:800;margin-bottom:6px}
+.field input,.field select{width:100%;padding:12px;border:1px solid #7221a1;border-radius:10px;background:#100719;color:white;outline:none}
+.field input:focus,.field select:focus{border-color:var(--gold)}
+.pay-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay-option{background:#21102e;border:1px solid #69318d;color:white;padding:12px 5px;border-radius:12px;font-weight:900}
+.pay-option.active{border:2px solid var(--gold)}
+.pay-number{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px;margin:13px 0;border:1px dashed var(--gold);border-radius:12px;background:#100719}
+.pay-number strong{font-size:21px;color:var(--gold);direction:ltr}
+.copy{border:0;border-radius:8px;background:#8500dc;color:white;padding:8px 11px;font-weight:800}
+.summary{display:flex;justify-content:space-between;gap:8px;background:#2b1736;border:1px solid #6c3880;padding:12px;border-radius:11px;margin:9px 0;font-size:14px}
+.summary strong{color:var(--gold)}
+.submit{width:100%;border:1px solid var(--gold);border-radius:13px;padding:14px;background:linear-gradient(100deg,#a900ff,#6500b9);color:white;font-size:16px;font-weight:900}
+.note{color:var(--muted);font-size:11px;line-height:1.9}
+.faq details{border:1px solid #552071;background:#190c25;padding:13px;border-radius:11px;margin:9px 0}
+.faq summary{cursor:pointer;font-weight:800;color:var(--gold)}
+.faq p{font-size:13px;color:var(--muted);line-height:1.9}
+footer{text-align:center;border-top:1px solid #67228a;padding:24px 10px;margin-top:30px;background:#16091f;color:#cbb8d9}
+footer strong{color:var(--gold);font-size:19px}
+.float{position:fixed;bottom:17px;left:17px;z-index:30;width:55px;height:55px;border-radius:50%;background:#13c968;color:white;display:grid;place-items:center;font-size:25px}
+@media(max-width:700px){
+.hero{min-height:320px;padding:25px 17px}
+.hero-content{width:100%}
+.hero:after{left:-10%;opacity:.28}
+.benefits{gap:6px}
+.benefit{flex-direction:column;text-align:center;gap:3px;padding:8px 2px}
+.benefit b{font-size:12px}.benefit small{font-size:9px}
+.packages{grid-template-columns:repeat(2,1fr);gap:9px}
+.pack{padding:12px 7px}.pack h3{font-size:14px}.pack .price{font-size:19px}
+.pack .gem{font-size:37px}
+.layout{grid-template-columns:1fr}
+.type-btn{min-width:145px;padding:10px}
+.cat-btn{font-size:12px;padding:9px 11px}
+.steps{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="container nav">
+<a href="#" class="logo">💎 KEVIN GAME STORE<span>👑 متجر شحن فري فاير</span></a>
+<div>
+<a class="contact" href="https://wa.me/201288841300">واتساب 🟢</a>
+<a class="contact" href="https://www.tiktok.com/@kevin.game.store4">تيك توك 📱</a>
+</div>
+</div>
+</header>
+<main class="container">
+<section class="hero">
+<div class="hero-content">
+<div class="game-logo">FREE FI<span>🔥</span>RE</div>
+<h1>اشحن جواهرك<br>وخلي حسابك <span>أسطوري!</span></h1>
+<p>اختار طريقة الشحن، اختار باقتك، واكتب Player ID. اطلب شحنك من KEVIN GAME STORE.</p>
+<a href="#packages" class="mainbtn">💎 اختار باقتك الآن</a>
+</div>
+</section>
+<section class="benefits">
+<div class="benefit"><span class="icon">⚡</span><div><b>طلب سريع</b><small>خطوات سهلة وبسيطة</small></div></div>
+<div class="benefit"><span class="icon">💎</span><div><b>باقات متنوعة</b><small>جواهر وعضويات وعروض</small></div></div>
+<div class="benefit"><span class="icon">🎧</span><div><b>دعم واتساب</b><small>متابعة طلبك معانا</small></div></div>
+</section>
+
+<section class="app-download">
+<div class="container">
+<div class="app-content">
+<div class="app-text">
+<h2>📱 تطبيق KEVIN GAME STORE</h2>
+<p>تنزيل التطبيق مباشرة على هاتفك وتجربة أفضل خدمة شحن لفري فاير</p>
+<div class="app-buttons">
+<a href="#" class="app-btn" onclick="downloadApp()">⬇️ تنزيل التطبيق</a>
+<a href="#" class="app-btn" onclick="showInstructions()">📋 شرط التثبيت</a>
+</div>
+</div>
+<div class="app-image">
+<img src="app-icon.png" alt="تطبيق KEVIN GAME STORE">
+</div>
+</div>
+</div>
+</section>
+
+<div id="downloadModal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">&times;</span>
+<h2>تنزيل التطبيق</h2>
+<p>اختر نوع هاتفك:</p>
+<div class="download-options">
+<button class="download-btn" onclick="downloadForAndroid()">🤕 Android</button>
+<button class="download-btn" onclick="downloadForIOS()">🍎 iOS</button>
+</div>
+<p class="download-note">سيتم إرسال رابط التحميل إلى رقم هاتفك</p>
+<div class="download-form">
+<input type="tel" id="phone" placeholder="أدخل رقم هاتفك" pattern="[0-9]{11}">
+<button class="download-submit" onclick="sendDownloadLink()">إرسال الرابط</button>
+</div>
+</div>
+</div>
+
+<div id="instructionsModal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">&times;</span>
+<h2>شرح التثبيت</h2>
+<div class="instructions">
+<h3>لأجهزة Android:</h3>
+<ol>
+<li>اضغط على "تنزيل التطبيق"</li>
+<li>سيتلقى رقم هاتفك رابط التحميل</li>
+<li>افتح الرابط من هاتفك</li>
+<li>سيعرض المتصفح تحذير أمان، اختر "متابعة"</li>
+<li>اضغط على "تثبيت"</li>
+<li>بعد التثبيت، افتح التطبيق</li>
+</ol>
+<h3>لأجهزة iOS:</h3>
+<ol>
+<li>اضغط على "تنزيل التطبيق"</li>
+<li>سيتلقى رقم هاتفك رابط التحميل</li>
+<li>افتح الرابط من هاتفك</li>
+<li>اضغط على "تثبيت" في متصفح سفاري</li>
+<li>افتح الإعدادات > عام > إدارة الجهاز > KEVIN GAME STORE</li>
+<li>اضغط على "ثبت" للتثبيت النهائي</li>
+</ol>
+</div>
+</div>
+</div>
+<section id="packages">
+<div class="heading">
+<h2>💎 باقات فري فاير</h2>
+<p>اختار نوع الشحن والباقة المناسبة ليك</p>
+</div>
+<div class="type-tabs">
+<button class="type-btn active" id="idTab" onclick="setType('id')">🆔 شحن ID</button>
+<button class="type-btn account" id="accountTab" onclick="setType('account')">👑 شحن بالحساب</button>
+</div>
+<div class="category-tabs">
+<button class="cat-btn active" onclick="setCategory('diamonds',this)">💎 الجواهر</button>
+<button class="cat-btn" onclick="setCategory('memberships',this)">👑 العضويات</button>
+<button class="cat-btn" id="levelsTab" onclick="setCategory('levels',this)">🏆 المستويات</button>
+</div>
+<div class="packages" id="packagesList"></div>
+</section>
+<section class="box">
+<h2>📝 بيانات طلب الشحن</h2>
+<div class="field">
+<label>Player ID - معرف اللاعب</label>
+<input id="playerId" type="text" inputmode="numeric" placeholder="اكتب ID فري فاير هنا">
+</div>
+<div class="field">
+<label>اسم اللاعب (اختياري)</label>
+<input id="playerName" placeholder="اسمك داخل اللعبة">
+</div>
+<div class="field">
+<label>ملاحظات إضافية (اختياري)</label>
+<input id="notes" placeholder="أي تفاصيل إضافية">
+</div>
+<p class="note">في الشحن بالحساب، تواصل مع خدمة العملاء لمعرفة خطوات التسليم. لا تكتب كلمة مرورك في هذا النموذج.</p>
+<p class="hint">ملاحظة: شحن الحساب يتطلب التواصل مع خدمة العملاء لمعرفة خطوات التنفيذ. لا ترسل كلمة المرور قبل التأكد من طريقة التنفيذ والجهة المستلمة.</p>
+</section>
+<section class="box">
+<h2>💳 طريقة الدفع</h2>
+<div class="pay-options">
+<button class="pay-option active" onclick="setPayment('فودافون كاش',this)">🔴 فودافون كاش</button>
+<button class="pay-option" onclick="setPayment('إنستاباي',this)">🟣 إنستاباي</button>
+</div>
+<p class="hint">حوّل قيمة الطلب إلى رقم الدفع التالي، ثم أرسل صورة الإيصال مع تفاصيل طلبك عبر واتساب.</p>
+<div class="pay-number">
+<strong id="paymentNumber">01064836718</strong>
+<button class="copy" onclick="copyNumber()">نسخ الرقم</button>
+</div>
+<div class="summary"><span>نوع الشحن</span><strong id="summaryType">ID</strong></div>
+<div class="summary"><span>الباقة المختارة</span><strong id="summaryName">لم يتم الاختيار</strong></div>
+<div class="summary"><span>الإجمالي</span><strong id="summaryPrice">0 جنيه</strong></div>
+<button class="submit" onclick="submitOrder()">تأكيد الطلب عبر واتساب ⚡</button>
+</section>
+<section class="box">
+<h2>🚀 طريقة الشحن</h2>
+<div class="steps">
+<div class="step"><strong>01</strong><h4>اختار الباقة</h4><p>حدد كمية الجواهر أو العضوية.</p></div>
+<div class="step"><strong>02</strong><h4>اكتب الـ ID</h4><p>انسخ معرف اللاعب من حسابك.</p></div>
+<div class="step"><strong>03</strong><h4>حوّل المبلغ</h4><p>استخدم طريقة الدفع المتاحة.</p></div>
+<div class="step"><strong>04</strong><h4>ابعت الإيصال</h4><p>أرسل إثبات الدفع على واتساب.</p></div>
+</div>
+</section>
+<section class="box faq">
+<h2>❓ الأسئلة الشائعة</h2>
+<details>
+<summary>أجيب Player ID منين؟</summary>
+<p>افتح لعبة فري فاير، ادخل على الملف الشخصي، وانسخ رقم UID الظاهر في حسابك.</p>
+</details>
+<details>
+<summary>هل لازم أبعت كلمة المرور؟</summary>
+<p>لا، عند اختيار شحن ID لا تحتاج إلى إرسال كلمة المرور.</p>
+</details>
+<details>
+<summary>إزاي أتابع طلبي؟</summary>
+<p>تقدر تتواصل مع خدمة العملاء على واتساب باستخدام رقم الطلب أو تفاصيل المحادثة.</p>
+</details>
+</section>
+</main>
+<footer>
+<strong>👑🔥 KEVIN GAME STORE 🔥👑</strong>
+<p>💎 ثقتكم نجاحنا ❤️</p>
+<p>© 2026 KEVIN GAME STORE</p>
+<small>المتجر مستقل وغير تابع لشركة Garena.</small>
+</footer>
+<a class="float" href="https://wa.me/201288841300">☎</a>
+<script>
+const priceLists={
+id:{
+diamonds:[
+{name:"100 جوهرة",price:65},
+{name:"210 جوهرة",price:125},
+{name:"310 جوهرة",price:185},
+{name:"520 جوهرة",price:300},
+{name:"1060 جوهرة",price:580},
+{name:"2200 جوهرة",price:1120}
+],
+memberships:[
+{name:"العضوية الأسبوعية",price:125},
+{name:"العضوية الشهرية",price:580},
+{name:"بويا باس تيم كود",price:80}
+],
+levels:[
+{name:"مستوى 6",price:25},
+{name:"مستوى 10",price:35},
+{name:"مستوى 15",price:35},
+{name:"مستوى 20",price:35},
+{name:"مستوى 25",price:35},
+{name:"مستوى 30",price:55}
+]
+},
+account:{
+diamonds:[
+{name:"100 جوهرة",price:50},
+{name:"310 جوهرة",price:130},
+{name:"520 جوهرة",price:200},
+{name:"1060 جوهرة",price:400},
+{name:"2180 جوهرة",price:800},
+{name:"5600 جوهرة",price:2000}
+],
+memberships:[
+{name:"العضوية الأسبوعية",price:80},
+{name:"العضوية الشهرية",price:380},
+{name:"بويا باس تيم كود",price:60}
+],
+levels:[
+{name:"مستوى 6",price:20},
+{name:"مستوى 10",price:30},
+{name:"مستوى 15",price:30},
+{name:"مستوى 20",price:30},
+{name:"مستوى 25",price:30},
+{name:"مستوى 30",price:45}
+]
+}
+};
+let shippingType="id";
+let category="diamonds";
+let selected=null;
+let payment="فودافون كاش";
+function renderPackages(){
+const list=document.getElementById("packagesList");
+const items=priceLists[shippingType][category];
+if(!items.length){
+list.innerHTML='<p style="grid-column:1/-1;text-align:center;color:#c5b3d5">لا توجد باقات في هذا القسم.</p>';
+return;
+}
+list.innerHTML=items.map((p,i)=>`
+<article class="pack ${selected?.name===p.name?'selected':''}">
+${i===1&&category==='diamonds'?'<span class="popular">🔥 عرض مميز</span>':''}
+<div class="gem">${category==='levels'?'🏆':category==='memberships'?'👑':'💎'}</div>
+<h3>${p.name}</h3>
+<div class="price">${p.price} جنيه</div>
+<button onclick="choosePackage(${i})">اختيار الباقة</button>
+</article>
+`).join("");
+}
+function setType(type){
+shippingType=type;
+selected=null;
+document.getElementById("idTab").classList.toggle("active",type==="id");
+document.getElementById("accountTab").classList.toggle("active",type==="account");
+document.getElementById("summaryType").textContent=type==="id"?"شحن ID":"شحن بالحساب";
+document.getElementById("delivery").value=type==="id"?"شحن ID":"شحن بالحساب";
+const levelsButton=document.getElementById("levelsTab");
+levelsButton.style.display=type==="id"?"inline-block":"none";
+if(type==="account"&&category==="levels"){
+category="diamonds";
+document.querySelectorAll(".cat-btn").forEach(b=>b.classList.remove("active"));
+document.querySelector('.cat-btn[onclick*="diamonds"]').classList.add("active");
+}
+updateSummary();
+renderPackages();
+}
+function setCategory(cat,button){
+if(shippingType==="account"&&cat==="levels")return;
+category=cat;
+selected=null;
+document.querySelectorAll(".cat-btn").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+updateSummary();
+renderPackages();
+}
+function choosePackage(index){
+selected=priceLists[shippingType][category][index];
+updateSummary();
+renderPackages();
+}
+function updateSummary(){
+document.getElementById("summaryName").textContent=selected?selected.name:"لم يتم الاختيار";
+document.getElementById("summaryPrice").textContent=selected?selected.price+" جنيه":"0 جنيه";
+document.getElementById("summaryType").textContent=shippingType==="id"?"شحن ID":"شحن بالحساب";
+}
+
+// Modal Functions
+function downloadApp(){
+document.getElementById("downloadModal").style.display="block";
+}
+function showInstructions(){
+document.getElementById("instructionsModal").style.display="block";
+}
+function closeModal(){
+document.getElementById("downloadModal").style.display="none";
+document.getElementById("instructionsModal").style.display="none";
+}
+function downloadForAndroid(){
+alert("سيتم إرسال رابط تحميل تطبيق Android إلى رقم هاتفك");
+}
+function downloadForIOS(){
+alert("سيتم إرسال رابط تحميل تطبيق iOS إلى رقم هاتفك");
+}
+function sendDownloadLink(){
+const phone=document.getElementById("phone").value;
+if(phone.length===11){
+alert("سيتم إرسال رابط التحميل إلى رقم: "+phone);
+}else{
+alert("الرجاء إدخال رقم هاتف صحيح مكون من 11 رقم");
+}
+}
+
+// Close modal when clicking outside
+window.onclick=function(event){
+if(event.target.className==="modal"){
+event.target.style.display="none";
+}
+}
+
+
+function copyNumber(){
+navigator.clipboard.writeText("01064836718")
+.then(()=>alert("تم نسخ رقم الدفع"))
+.catch(()=>alert("رقم الدفع: 01064836718"));
+}
+function setPayment(method,button){
+payment=method;
+document.querySelectorAll(".pay-option").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+}
+function submitOrder(){
+const id=document.getElementById("playerId").value.trim();
+const player=document.getElementById("playerName").value.trim();
+const notes=document.getElementById("notes").value.trim();
+if(!selected){alert("اختار الباقة الأول");return}
+if(!/^[0-9]{5,20}$/.test(id)){
+alert("من فضلك اكتب Player ID صحيح بالأرقام");
+return;
+}
+const typeName=shippingType==="id"?"شحن ID":"شحن بالحساب";
+const message=`🔥💎 KEVIN GAME STORE 💎🔥
+🎮 اللعبة: Free Fire
+🚚 نوع الشحن: ${typeName}
+📦 الباقة: ${selected.name}
+💰 السعر: ${selected.price} جنيه
+🆔 Player ID: ${id}
+👤 اسم اللاعب: ${player||"غير محدد"}
+💳 طريقة الدفع: ${payment}
+📱 رقم الدفع: 01064836718
+📝 ملاحظات: ${notes||"لا يوجد"}
+سأرسل صورة إثبات الدفع الآن.`;
+window.open("https://wa.me/201288841300?text="+encodeURIComponent(message),"_blank");
+}
+renderPackages();
+updateSummary();
+</script>
+</body>
+</html>
